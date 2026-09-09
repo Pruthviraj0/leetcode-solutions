@@ -1,0 +1,25 @@
+# using the frequency counter .
+
+class Solution {
+public:
+    char getMaxOccuringChar(string& s) {
+        int freq[256] = {0};
+
+        // Count frequency of each character
+        for (char c : s) {
+            freq[c]++;
+        }
+
+        char ans = s[0];
+
+        // Find character with maximum frequency
+        for (char c : s) {
+            if (freq[c] > freq[ans] ||
+                (freq[c] == freq[ans] && c < ans)) {
+                ans = c;
+            }
+        }
+
+        return ans;
+    }
+};
