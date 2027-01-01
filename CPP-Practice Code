@@ -1,1 +1,32 @@
 
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    int n;
+    cin>>n;
+    //equal sum pairs in the array
+    //use map and counter which will count the no of times equal sum pairs are present.
+    vector<int> arr(n);
+    for(int i=0;i<arr.size();i++){
+        cin>>arr[i];
+    }
+    int sum;
+    cin>>sum;
+    
+    unordered_map<int,int>mp;
+    int count=0;
+    
+    for(int i=0;i<arr.size();i++){
+        
+        int diff=sum-arr[i];
+        
+        count+=mp[diff];
+        
+        mp[arr[i]]++;
+        
+    }
+    cout<<"no of pairs are: ";
+    cout<<count;
+    return 0;
+}
